@@ -1,9 +1,10 @@
 // En el modelo de productos vamops a definir la estructura de los documentos de productos en la base de datos
 
+
+
+
+
 import mongoose from "mongoose";
-
-
-
 
 const productSchema = new mongoose.Schema({
     name: {
@@ -12,7 +13,16 @@ const productSchema = new mongoose.Schema({
         minLength: 3,
         maxLength: 100,
         trim: true,
-
+    },
+    brand: {
+        type: String,
+        required: true,
+        trim: true,
+    },
+    category: {
+        type: String,
+        required: true,
+        trim: true,
     },
     price: {
         type: Number,
@@ -31,7 +41,6 @@ const productSchema = new mongoose.Schema({
         min: 0,
         default: 0,
     },
-
     image: {
         type: String,
         trim: true,
@@ -45,9 +54,17 @@ const productSchema = new mongoose.Schema({
 //createdAt
 //updatedAt
 
-}, {timestamps: true});
 
+
+
+
+}, { timestamps: true });
 //El modelo nos va a poder permitir vincularnos con nuestra colección de productos en la base de datos
 const Product = mongoose.model("Product", productSchema);
-// Dentro de nuestra db al definir este modelo, se creará una colección  llamada "products" (plural de ""Product") si no existe.
+// Dentro de nuestra db al definir este modelo, se creará una colección  llamada "products" (plural de "Product") si no existe.
 export default Product;
+
+
+
+
+
